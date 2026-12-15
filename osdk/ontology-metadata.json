@@ -1,0 +1,2296 @@
+{
+  "actionTypes": {
+    "advance-deal-stage": {
+      "apiName": "advance-deal-stage",
+      "description": "Moves a deal to the next pipeline stage (sourcing → screening → diligence → ic-review → closed).",
+      "displayName": "Advance Deal Stage",
+      "operations": [
+        {
+          "objectTypeApiName": "DealPipeline",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dealId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DealId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dealName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DealName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedValuation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedValuation",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "instrumentType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InstrumentType",
+          "required": false,
+          "typeClasses": []
+        },
+        "stage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Stage",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetCompany": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetCompany",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.advance-deal-stage",
+      "status": "ACTIVE"
+    },
+    "execute-term-sheet": {
+      "apiName": "execute-term-sheet",
+      "description": "Marks a term sheet as executed via e-signature and locks the version.",
+      "displayName": "Execute Term Sheet",
+      "operations": [
+        {
+          "objectTypeApiName": "TermSheet",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "antiDilutionProvision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AntiDilutionProvision",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dealId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DealId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceValuation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GovernanceValuation",
+          "required": true,
+          "typeClasses": []
+        },
+        "liquidationPreference": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LiquidationPreference",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "termSheetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TermSheetId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.execute-term-sheet",
+      "status": "ACTIVE"
+    },
+    "issue-capital-call": {
+      "apiName": "issue-capital-call",
+      "description": "Creates a new capital call record and notifies all limited partners of the drawdown.",
+      "displayName": "Issue Capital Call",
+      "operations": [
+        {
+          "objectTypeApiName": "CapitalCall",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "callAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CallAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "callDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CallDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "capitalCallId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapitalCallId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dueDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DueDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fullyCollected": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "FullyCollected",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "purpose": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Purpose",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-capital-call",
+      "status": "ACTIVE"
+    },
+    "record-kpi-update": {
+      "apiName": "record-kpi-update",
+      "description": "Updates a portfolio company's KPI metrics (revenue, burn rate, valuation) with a new report date.",
+      "displayName": "Record KPI Update",
+      "operations": [
+        {
+          "objectTypeApiName": "PortfolioCompany",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "companyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CompanyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentValuation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CurrentValuation",
+          "required": false,
+          "typeClasses": []
+        },
+        "dealId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DealId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "investedCapital": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "InvestedCapital",
+          "required": true,
+          "typeClasses": []
+        },
+        "kpiBurnRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "KpiBurnRate",
+          "required": false,
+          "typeClasses": []
+        },
+        "kpiRevenue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "KpiRevenue",
+          "required": false,
+          "typeClasses": []
+        },
+        "ownershipPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OwnershipPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "portfolioCompanyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PortfolioCompanyId",
+          "required": true,
+          "typeClasses": []
+        },
+        "termSheetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TermSheetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-kpi-update",
+      "status": "ACTIVE"
+    },
+    "settle-clawback-repayment": {
+      "apiName": "settle-clawback-repayment",
+      "description": "Records a partial or full repayment against an outstanding GP clawback obligation.",
+      "displayName": "Settle Clawback Repayment",
+      "operations": [
+        {
+          "objectTypeApiName": "ClawbackEvent",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "clawbackAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ClawbackAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "clawbackEventId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClawbackEventId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "onChainSettlement": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "OnChainSettlement",
+          "required": false,
+          "typeClasses": []
+        },
+        "portfolioCompanyId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PortfolioCompanyId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repaidAmount": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RepaidAmount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repaymentStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepaymentStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "triggerDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "TriggerDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.settle-clawback-repayment",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-6499 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CapitalCall": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "limitedPartners",
+          "cardinality": "MANY",
+          "displayName": "limitedPartners",
+          "linkTypeRid": "ri.CapitalCall.capital-call-funded-by.LimitedPartner",
+          "objectTypeApiName": "LimitedPartner",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CapitalCall",
+        "datasources": [],
+        "description": "A drawdown notice requesting committed capital from limited partners for a specific deployment.",
+        "displayName": "Capital Call",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "capitalCallId",
+        "properties": {
+          "callAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CallAmount",
+            "rid": "ri.CapitalCall.callAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "callDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CallDate",
+            "rid": "ri.CapitalCall.callDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capitalCallId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapitalCallId",
+            "rid": "ri.CapitalCall.capitalCallId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CapitalCall.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dueDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DueDate",
+            "rid": "ri.CapitalCall.dueDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CapitalCall.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CapitalCall.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fullyCollected": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "FullyCollected",
+            "rid": "ri.CapitalCall.fullyCollected",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CapitalCall.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "purpose": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Purpose",
+            "rid": "ri.CapitalCall.purpose",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CapitalCall.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CapitalCall.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CapitalCall",
+        "status": "ACTIVE",
+        "titleProperty": "capitalCallId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ClawbackEvent": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "portfolioCompany",
+          "cardinality": "ONE",
+          "displayName": "portfolioCompany",
+          "foreignKeyPropertyApiName": "portfolioCompanyId",
+          "linkTypeRid": "ri.PortfolioCompany.portfolio-company-triggers-clawback.ClawbackEvent",
+          "objectTypeApiName": "PortfolioCompany",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ClawbackEvent",
+        "datasources": [],
+        "description": "A reconciliation event tracking GP clawback obligations and repayment status after fund distributions.",
+        "displayName": "GP Clawback Event",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "clawbackEventId",
+        "properties": {
+          "clawbackAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ClawbackAmount",
+            "rid": "ri.ClawbackEvent.clawbackAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clawbackEventId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClawbackEventId",
+            "rid": "ri.ClawbackEvent.clawbackEventId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ClawbackEvent.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ClawbackEvent.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ClawbackEvent.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ClawbackEvent.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "onChainSettlement": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OnChainSettlement",
+            "rid": "ri.ClawbackEvent.onChainSettlement",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "portfolioCompanyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PortfolioCompanyId",
+            "rid": "ri.ClawbackEvent.portfolioCompanyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repaidAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RepaidAmount",
+            "rid": "ri.ClawbackEvent.repaidAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repaymentStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepaymentStatus",
+            "rid": "ri.ClawbackEvent.repaymentStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggerDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "TriggerDate",
+            "rid": "ri.ClawbackEvent.triggerDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ClawbackEvent.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ClawbackEvent.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ClawbackEvent",
+        "status": "ACTIVE",
+        "titleProperty": "clawbackEventId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DealPipeline": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "termSheets",
+          "cardinality": "MANY",
+          "displayName": "termSheets",
+          "linkTypeRid": "ri.DealPipeline.deal-has-term-sheet.TermSheet",
+          "objectTypeApiName": "TermSheet",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "portfolioCompanies",
+          "cardinality": "MANY",
+          "displayName": "portfolioCompanies",
+          "linkTypeRid": "ri.DealPipeline.deal-invested-into.PortfolioCompany",
+          "objectTypeApiName": "PortfolioCompany",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DealPipeline",
+        "datasources": [],
+        "description": "A prospective investment opportunity tracked through sourcing, screening, and due-diligence stages.",
+        "displayName": "Deal Pipeline",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "dealId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DealPipeline.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dealId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DealId",
+            "rid": "ri.DealPipeline.dealId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dealName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DealName",
+            "rid": "ri.DealPipeline.dealName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DealPipeline.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedValuation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedValuation",
+            "rid": "ri.DealPipeline.estimatedValuation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DealPipeline.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DealPipeline.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "instrumentType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InstrumentType",
+            "rid": "ri.DealPipeline.instrumentType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Stage",
+            "rid": "ri.DealPipeline.stage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetCompany": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetCompany",
+            "rid": "ri.DealPipeline.targetCompany",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DealPipeline.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DealPipeline.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DealPipeline",
+        "status": "ACTIVE",
+        "titleProperty": "dealId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "LimitedPartner": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "capitalCall",
+          "cardinality": "ONE",
+          "displayName": "capitalCall",
+          "foreignKeyPropertyApiName": "capitalCallId",
+          "linkTypeRid": "ri.CapitalCall.capital-call-funded-by.LimitedPartner",
+          "objectTypeApiName": "CapitalCall",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "LimitedPartner",
+        "datasources": [],
+        "description": "An institutional or accredited investor who commits capital to the fund and receives distributions.",
+        "displayName": "Limited Partner",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "lpId",
+        "properties": {
+          "accreditedStatus": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AccreditedStatus",
+            "rid": "ri.LimitedPartner.accreditedStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capitalCallId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapitalCallId",
+            "rid": "ri.LimitedPartner.capitalCallId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commitmentAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CommitmentAmount",
+            "rid": "ri.LimitedPartner.commitmentAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LimitedPartner.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drawnAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DrawnAmount",
+            "rid": "ri.LimitedPartner.drawnAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.LimitedPartner.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.LimitedPartner.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.LimitedPartner.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "joinedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "JoinedAt",
+            "rid": "ri.LimitedPartner.joinedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lpId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LpId",
+            "rid": "ri.LimitedPartner.lpId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lpName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LpName",
+            "rid": "ri.LimitedPartner.lpName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "settlementMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SettlementMethod",
+            "rid": "ri.LimitedPartner.settlementMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.LimitedPartner.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.LimitedPartner.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.LimitedPartner",
+        "status": "ACTIVE",
+        "titleProperty": "lpId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PortfolioCompany": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "termSheet",
+          "cardinality": "ONE",
+          "displayName": "termSheet",
+          "foreignKeyPropertyApiName": "termSheetId",
+          "linkTypeRid": "ri.TermSheet.term-sheet-executed-as.PortfolioCompany",
+          "objectTypeApiName": "TermSheet",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "clawbackEvents",
+          "cardinality": "MANY",
+          "displayName": "clawbackEvents",
+          "linkTypeRid": "ri.PortfolioCompany.portfolio-company-triggers-clawback.ClawbackEvent",
+          "objectTypeApiName": "ClawbackEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deal",
+          "cardinality": "ONE",
+          "displayName": "deal",
+          "foreignKeyPropertyApiName": "dealId",
+          "linkTypeRid": "ri.DealPipeline.deal-invested-into.PortfolioCompany",
+          "objectTypeApiName": "DealPipeline",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PortfolioCompany",
+        "datasources": [],
+        "description": "An invested company in the fund's portfolio, tracked with KPIs and performance metrics.",
+        "displayName": "Portfolio Company",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "portfolioCompanyId",
+        "properties": {
+          "companyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompanyName",
+            "rid": "ri.PortfolioCompany.companyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PortfolioCompany.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentValuation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CurrentValuation",
+            "rid": "ri.PortfolioCompany.currentValuation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dealId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DealId",
+            "rid": "ri.PortfolioCompany.dealId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PortfolioCompany.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PortfolioCompany.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PortfolioCompany.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "investedCapital": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "InvestedCapital",
+            "rid": "ri.PortfolioCompany.investedCapital",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kpiBurnRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "KpiBurnRate",
+            "rid": "ri.PortfolioCompany.kpiBurnRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "kpiRevenue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "KpiRevenue",
+            "rid": "ri.PortfolioCompany.kpiRevenue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownershipPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OwnershipPercent",
+            "rid": "ri.PortfolioCompany.ownershipPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "portfolioCompanyId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PortfolioCompanyId",
+            "rid": "ri.PortfolioCompany.portfolioCompanyId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "termSheetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TermSheetId",
+            "rid": "ri.PortfolioCompany.termSheetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PortfolioCompany.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PortfolioCompany.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PortfolioCompany",
+        "status": "ACTIVE",
+        "titleProperty": "portfolioCompanyId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TermSheet": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "deal",
+          "cardinality": "ONE",
+          "displayName": "deal",
+          "foreignKeyPropertyApiName": "dealId",
+          "linkTypeRid": "ri.DealPipeline.deal-has-term-sheet.TermSheet",
+          "objectTypeApiName": "DealPipeline",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "portfolioCompanies",
+          "cardinality": "MANY",
+          "displayName": "portfolioCompanies",
+          "linkTypeRid": "ri.TermSheet.term-sheet-executed-as.PortfolioCompany",
+          "objectTypeApiName": "PortfolioCompany",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TermSheet",
+        "datasources": [],
+        "description": "A versioned term-sheet document governing deal terms, subject to negotiation and e-signature execution.",
+        "displayName": "Term Sheet",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "termSheetId",
+        "properties": {
+          "antiDilutionProvision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AntiDilutionProvision",
+            "rid": "ri.TermSheet.antiDilutionProvision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TermSheet.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dealId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DealId",
+            "rid": "ri.TermSheet.dealId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TermSheet.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutedAt",
+            "rid": "ri.TermSheet.executedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TermSheet.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TermSheet.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceValuation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GovernanceValuation",
+            "rid": "ri.TermSheet.governanceValuation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "liquidationPreference": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LiquidationPreference",
+            "rid": "ri.TermSheet.liquidationPreference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.TermSheet.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "termSheetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TermSheetId",
+            "rid": "ri.TermSheet.termSheetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TermSheet.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TermSheet.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Version",
+            "rid": "ri.TermSheet.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TermSheet",
+        "status": "ACTIVE",
+        "titleProperty": "termSheetId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsic6499",
+    "description": "Ontology for a venture capital fund's deal pipeline, LP subscriptions, due diligence, term-sheet negotiation, capital calls, IC deployment, portfolio monitoring, NAV, exit distributions, and GP-clawba",
+    "displayName": "Venture Capital Fund Ontology (ISIC 6499)",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-649-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
