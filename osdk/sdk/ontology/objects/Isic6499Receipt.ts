@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TermSheet } from './TermSheet.js';
-import type { ClawbackEvent } from './ClawbackEvent.js';
-import type { DealPipeline } from './DealPipeline.js';
+import type { Isic6499SchemeEntry } from './Isic6499SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,55 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PortfolioCompany {
+export namespace Isic6499Receipt {
   export type PropertyKeys =
-    | 'companyName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentValuation'
-    | 'dealId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'investedCapital'
-    | 'kpiBurnRate'
-    | 'kpiRevenue'
-    | 'ownershipPercent'
-    | 'portfolioCompanyId'
-    | 'termSheetId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly clawbackEvents: ClawbackEvent.ObjectSet;
-    readonly deal: $SingleLinkAccessor<DealPipeline>;
-    readonly termSheet: $SingleLinkAccessor<TermSheet>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6499SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompanyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly companyName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentValuation'
-     */
-    readonly currentValuation: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DealId'
-     */
-    readonly dealId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,39 +70,39 @@ export namespace PortfolioCompany {
     /**
      *   property status: active
      *
-     *   display name: 'InvestedCapital'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly investedCapital: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KpiBurnRate'
+     *   display name: 'ReceiptId'
      */
-    readonly kpiBurnRate: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'KpiRevenue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kpiRevenue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnershipPercent'
+     *   display name: 'RootCid'
      */
-    readonly ownershipPercent: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortfolioCompanyId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly portfolioCompanyId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TermSheetId'
+     *   display name: 'StorageBackend'
      */
-    readonly termSheetId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,38 +115,44 @@ export namespace PortfolioCompany {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PortfolioCompany, PortfolioCompany.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6499Receipt, Isic6499Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortfolioCompany.Props = keyof PortfolioCompany.Props,
-  > = $Osdk.Instance<PortfolioCompany, OPTIONS, K>;
+    K extends keyof Isic6499Receipt.Props = keyof Isic6499Receipt.Props,
+  > = $Osdk.Instance<Isic6499Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PortfolioCompany.Props = keyof PortfolioCompany.Props,
+    K extends keyof Isic6499Receipt.Props = keyof Isic6499Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PortfolioCompany extends $ObjectTypeDefinition {
+export interface Isic6499Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PortfolioCompany';
-  primaryKeyApiName: 'portfolioCompanyId';
+  apiName: 'Isic6499Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PortfolioCompany.ObjectSet;
-    props: PortfolioCompany.Props;
-    linksType: PortfolioCompany.Links;
-    strictProps: PortfolioCompany.StrictProps;
-    requiredProps: 'portfolioCompanyId';
-    apiName: 'PortfolioCompany';
-    description: "An invested company in the fund's portfolio, tracked with KPIs and performance metrics.";
-    displayName: 'Portfolio Company';
+    objectSet: Isic6499Receipt.ObjectSet;
+    props: Isic6499Receipt.Props;
+    linksType: Isic6499Receipt.Links;
+    strictProps: Isic6499Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6499Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6499.';
+    displayName: 'ISIC-6499 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,44 +160,30 @@ export interface PortfolioCompany extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clawbackEvents: $ObjectMetadata.Link<ClawbackEvent, true>;
-      deal: $ObjectMetadata.Link<DealPipeline, false>;
-      termSheet: $ObjectMetadata.Link<TermSheet, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6499SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'portfolioCompanyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompanyName'
+       *   display name: 'CanonicalTargetId'
        */
-      companyName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentValuation'
-       */
-      currentValuation: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DealId'
-       */
-      dealId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,39 +205,39 @@ export interface PortfolioCompany extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvestedCapital'
+       *   display name: 'OntologyVerificationState'
        */
-      investedCapital: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KpiBurnRate'
+       *   display name: 'ReceiptId'
        */
-      kpiBurnRate: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KpiRevenue'
+       *   display name: 'RepositoryAnchorId'
        */
-      kpiRevenue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnershipPercent'
+       *   display name: 'RootCid'
        */
-      ownershipPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortfolioCompanyId'
+       *   display name: 'SchemeEntryId'
        */
-      portfolioCompanyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TermSheetId'
+       *   display name: 'StorageBackend'
        */
-      termSheetId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,22 +250,28 @@ export interface PortfolioCompany extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PortfolioCompany';
+    rid: 'ri.Isic6499Receipt';
     status: 'ACTIVE';
-    titleProperty: 'portfolioCompanyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PortfolioCompany = {
+export const Isic6499Receipt = {
   type: 'object',
-  apiName: 'PortfolioCompany',
+  apiName: 'Isic6499Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'portfolioCompanyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PortfolioCompany',
+    rid: 'ri.Isic6499Receipt',
   },
-} satisfies PortfolioCompany & { internalDoNotUseMetadata: { rid: string } } as PortfolioCompany;
+} satisfies Isic6499Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6499Receipt;

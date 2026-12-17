@@ -8,11 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordKpiUpdate {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    companyName: {
-      displayName: 'CompanyName';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -22,18 +34,6 @@ export namespace recordKpiUpdate {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentValuation: {
-      displayName: 'CurrentValuation';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    dealId: {
-      displayName: 'DealId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,40 +53,34 @@ export namespace recordKpiUpdate {
       nullable: false;
       type: 'string';
     };
-    investedCapital: {
-      displayName: 'InvestedCapital';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    kpiBurnRate: {
-      displayName: 'KpiBurnRate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    kpiRevenue: {
-      displayName: 'KpiRevenue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    ownershipPercent: {
-      displayName: 'OwnershipPercent';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    portfolioCompanyId: {
-      displayName: 'PortfolioCompanyId';
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    termSheetId: {
-      displayName: 'TermSheetId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -104,16 +98,16 @@ export namespace recordKpiUpdate {
   };
 
   /**
-   * Updates a portfolio company's KPI metrics (revenue, burn rate, valuation) with a new report date.
+   * Confirm ISIC-6499 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly companyName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentValuation?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly dealId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -121,17 +115,15 @@ export namespace recordKpiUpdate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly investedCapital: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly kpiBurnRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly kpiRevenue?: ActionParam.PrimitiveType<'double'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ownershipPercent: ActionParam.PrimitiveType<'double'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly portfolioCompanyId: ActionParam.PrimitiveType<'string'>;
-
-    readonly termSheetId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +133,70 @@ export namespace recordKpiUpdate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates a portfolio company's KPI metrics (revenue, burn rate, valuation) with a new report date.
+     * Confirm ISIC-6499 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordKpiUpdate.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordKpiUpdate.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates a portfolio company's KPI metrics (revenue, burn rate, valuation) with a new report date.
+ * Confirm ISIC-6499 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} companyName
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [currentValuation]
- * @param {ActionParam.PrimitiveType<"string">} [dealId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} investedCapital
- * @param {ActionParam.PrimitiveType<"double">} [kpiBurnRate]
- * @param {ActionParam.PrimitiveType<"double">} [kpiRevenue]
- * @param {ActionParam.PrimitiveType<"double">} ownershipPercent
- * @param {ActionParam.PrimitiveType<"string">} portfolioCompanyId
- * @param {ActionParam.PrimitiveType<"string">} [termSheetId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordKpiUpdate extends ActionDefinition<recordKpiUpdate.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordKpiUpdate';
-    description: "Updates a portfolio company's KPI metrics (revenue, burn rate, valuation) with a new report date.";
-    displayName: 'Record KPI Update';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-6499 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      PortfolioCompany: {
+      Isic6499SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordKpiUpdate.ParamsDefinition;
-    rid: 'ri.action.record-kpi-update';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-kpi-update';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: recordKpiUpdate.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'recordKpiUpdate';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'record-kpi-update';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordKpiUpdate: recordKpiUpdate = {
-  apiName: 'recordKpiUpdate',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'record-kpi-update',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

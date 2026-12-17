@@ -1,22 +1,16 @@
-export {
-  advanceDealStage,
-  executeTermSheet,
-  issueCapitalCall,
-  recordKpiUpdate,
-  settleClawbackRepayment,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CapitalCall,
-  ClawbackEvent,
-  DealPipeline,
-  LimitedPartner,
-  PortfolioCompany,
-  TermSheet,
+  RepositoryAnchor,
+  Isic6499ConceptNode,
+  Isic6499CrosswalkEdge,
+  Isic6499Receipt,
+  Isic6499SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
