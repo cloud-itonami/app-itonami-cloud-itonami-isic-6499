@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CapitalCall } from './CapitalCall.js';
+import type { Isic6499ConceptNode } from './Isic6499ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LimitedPartner {
+export namespace Isic6499CrosswalkEdge {
   export type PropertyKeys =
-    | 'accreditedStatus'
-    | 'capitalCallId'
-    | 'commitmentAmount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'drawnAmount'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'joinedAt'
-    | 'lpId'
-    | 'lpName'
-    | 'settlementMethod'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly capitalCall: $SingleLinkAccessor<CapitalCall>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6499ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccreditedStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accreditedStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CapitalCallId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly capitalCallId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CommitmentAmount'
-     */
-    readonly commitmentAmount: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,9 +58,9 @@ export namespace LimitedPartner {
     /**
      *   property status: active
      *
-     *   display name: 'DrawnAmount'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly drawnAmount: $PropType['double'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,27 +82,33 @@ export namespace LimitedPartner {
     /**
      *   property status: active
      *
-     *   display name: 'JoinedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly joinedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LpId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lpId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LpName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lpName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementMethod'
+     *   display name: 'TargetConceptCode'
      */
-    readonly settlementMethod: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace LimitedPartner {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LimitedPartner, LimitedPartner.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6499CrosswalkEdge, Isic6499CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LimitedPartner.Props = keyof LimitedPartner.Props,
-  > = $Osdk.Instance<LimitedPartner, OPTIONS, K>;
+    K extends keyof Isic6499CrosswalkEdge.Props = keyof Isic6499CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6499CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LimitedPartner.Props = keyof LimitedPartner.Props,
+    K extends keyof Isic6499CrosswalkEdge.Props = keyof Isic6499CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LimitedPartner extends $ObjectTypeDefinition {
+export interface Isic6499CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LimitedPartner';
-  primaryKeyApiName: 'lpId';
+  apiName: 'Isic6499CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LimitedPartner.ObjectSet;
-    props: LimitedPartner.Props;
-    linksType: LimitedPartner.Links;
-    strictProps: LimitedPartner.StrictProps;
-    requiredProps: 'lpId';
-    apiName: 'LimitedPartner';
-    description: 'An institutional or accredited investor who commits capital to the fund and receives distributions.';
-    displayName: 'Limited Partner';
+    objectSet: Isic6499CrosswalkEdge.ObjectSet;
+    props: Isic6499CrosswalkEdge.Props;
+    linksType: Isic6499CrosswalkEdge.Links;
+    strictProps: Isic6499CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6499CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6499 concepts to external registries.';
+    displayName: 'ISIC-6499 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,36 +160,30 @@ export interface LimitedPartner extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      capitalCall: $ObjectMetadata.Link<CapitalCall, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6499ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lpId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccreditedStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      accreditedStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CapitalCallId'
+       *   display name: 'ConceptNodeId'
        */
-      capitalCallId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CommitmentAmount'
-       */
-      commitmentAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +193,9 @@ export interface LimitedPartner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DrawnAmount'
+       *   display name: 'CrosswalkEdgeId'
        */
-      drawnAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +217,33 @@ export interface LimitedPartner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JoinedAt'
+       *   display name: 'MappingRelation'
        */
-      joinedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LpId'
+       *   display name: 'OntologyVerificationState'
        */
-      lpId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LpName'
+       *   display name: 'RepositoryAnchorId'
        */
-      lpName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementMethod'
+       *   display name: 'TargetConceptCode'
        */
-      settlementMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface LimitedPartner extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LimitedPartner';
+    rid: 'ri.Isic6499CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'lpId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LimitedPartner = {
+export const Isic6499CrosswalkEdge = {
   type: 'object',
-  apiName: 'LimitedPartner',
+  apiName: 'Isic6499CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lpId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LimitedPartner',
+    rid: 'ri.Isic6499CrosswalkEdge',
   },
-} satisfies LimitedPartner & { internalDoNotUseMetadata: { rid: string } } as LimitedPartner;
+} satisfies Isic6499CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6499CrosswalkEdge;

@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PortfolioCompany } from './PortfolioCompany.js';
+import type { Isic6499ConceptNode } from './Isic6499ConceptNode.js';
+import type { Isic6499Receipt } from './Isic6499Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ClawbackEvent {
+export namespace Isic6499SchemeEntry {
   export type PropertyKeys =
-    | 'clawbackAmount'
-    | 'clawbackEventId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'onChainSettlement'
-    | 'portfolioCompanyId'
-    | 'repaidAmount'
-    | 'repaymentStatus'
-    | 'triggerDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly portfolioCompany: $SingleLinkAccessor<PortfolioCompany>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic6499ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic6499Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClawbackAmount'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly clawbackAmount: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClawbackEventId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clawbackEventId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace ClawbackEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OnChainSettlement'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly onChainSettlement: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PortfolioCompanyId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly portfolioCompanyId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepaidAmount'
+     *   display name: 'RevisionLabel'
      */
-    readonly repaidAmount: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepaymentStatus'
+     *   display name: 'SchemeCode'
      */
-    readonly repaymentStatus: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerDate'
+     *   display name: 'SchemeEntryId'
      */
-    readonly triggerDate: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace ClawbackEvent {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ClawbackEvent, ClawbackEvent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6499SchemeEntry, Isic6499SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClawbackEvent.Props = keyof ClawbackEvent.Props,
-  > = $Osdk.Instance<ClawbackEvent, OPTIONS, K>;
+    K extends keyof Isic6499SchemeEntry.Props = keyof Isic6499SchemeEntry.Props,
+  > = $Osdk.Instance<Isic6499SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ClawbackEvent.Props = keyof ClawbackEvent.Props,
+    K extends keyof Isic6499SchemeEntry.Props = keyof Isic6499SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ClawbackEvent extends $ObjectTypeDefinition {
+export interface Isic6499SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ClawbackEvent';
-  primaryKeyApiName: 'clawbackEventId';
+  apiName: 'Isic6499SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ClawbackEvent.ObjectSet;
-    props: ClawbackEvent.Props;
-    linksType: ClawbackEvent.Links;
-    strictProps: ClawbackEvent.StrictProps;
-    requiredProps: 'clawbackEventId';
-    apiName: 'ClawbackEvent';
-    description: 'A reconciliation event tracking GP clawback obligations and repayment status after fund distributions.';
-    displayName: 'GP Clawback Event';
+    objectSet: Isic6499SchemeEntry.ObjectSet;
+    props: Isic6499SchemeEntry.Props;
+    linksType: Isic6499SchemeEntry.Links;
+    strictProps: Isic6499SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic6499SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-6499).';
+    displayName: 'ISIC-6499 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface ClawbackEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      portfolioCompany: $ObjectMetadata.Link<PortfolioCompany, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic6499ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic6499Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'clawbackEventId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClawbackAmount'
+       *   display name: 'CanonicalParentScheme'
        */
-      clawbackAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClawbackEventId'
+       *   display name: 'CanonicalTargetId'
        */
-      clawbackEventId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface ClawbackEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OnChainSettlement'
+       *   display name: 'OntologyVerificationState'
        */
-      onChainSettlement: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PortfolioCompanyId'
+       *   display name: 'RepositoryAnchorId'
        */
-      portfolioCompanyId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepaidAmount'
+       *   display name: 'RevisionLabel'
        */
-      repaidAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepaymentStatus'
+       *   display name: 'SchemeCode'
        */
-      repaymentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerDate'
+       *   display name: 'SchemeEntryId'
        */
-      triggerDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface ClawbackEvent extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ClawbackEvent';
+    rid: 'ri.Isic6499SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'clawbackEventId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ClawbackEvent = {
+export const Isic6499SchemeEntry = {
   type: 'object',
-  apiName: 'ClawbackEvent',
+  apiName: 'Isic6499SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'clawbackEventId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ClawbackEvent',
+    rid: 'ri.Isic6499SchemeEntry',
   },
-} satisfies ClawbackEvent & { internalDoNotUseMetadata: { rid: string } } as ClawbackEvent;
+} satisfies Isic6499SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic6499SchemeEntry;
